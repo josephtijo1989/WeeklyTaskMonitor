@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Weekly Task Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-nav">
+                <a href="/" class="nav-link"><i class="fa-solid fa-arrow-left"></i> Back to Tasks</a>
+            </div>
+            <h1>Analytics & Insights</h1>
+            <p>Track performance, productivity, and progress across your team.</p>
+        </header>
+
+        <div class="analytics-grid">
+            <!-- Key Metrics Cards -->
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);">
+                        <i class="fa-solid fa-tasks"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+                        <i class="fa-solid fa-check-circle"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed Tasks</p>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="inProgressTasks">0</h3>
+                        <p>In Progress</p>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-icon" style="background: linear-gradient(135deg, #805ad5 0%, #6b46c1 100%);">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div class="metric-content">
+                        <h3 id="avgCompletion">0%</h3>
+                        <p>Avg Completion</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="chart-row">
+                <div class="chart-card">
+                    <h3><i class="fa-solid fa-chart-pie"></i> Task Status Distribution</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3><i class="fa-solid fa-chart-bar"></i> Completion Trends</h3>
+                    <canvas id="trendsChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3><i class="fa-solid fa-users"></i> Employee Performance</h3>
+                    <canvas id="employeeChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3><i class="fa-solid fa-briefcase"></i> Project Progress</h3>
+                    <canvas id="projectChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Performers -->
+            <div class="insights-row">
+                <div class="insight-card">
+                    <h3><i class="fa-solid fa-trophy"></i> Top Performers</h3>
+                    <div id="topPerformers" class="list-container"></div>
+                </div>
+
+                <div class="insight-card">
+                    <h3><i class="fa-solid fa-fire"></i> Most Active Projects</h3>
+                    <div id="activeProjects" class="list-container"></div>
+                </div>
+
+                <div class="insight-card">
+                    <h3><i class="fa-solid fa-calendar-check"></i> Upcoming Deadlines</h3>
+                    <div id="upcomingDeadlines" class="list-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/analytics.js"></script>
+</body>
+
+</html>

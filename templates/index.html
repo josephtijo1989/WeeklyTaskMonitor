@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Task Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Weekly Pulse</h1>
+            <p>Track your progress, achieve your goals.</p>
+
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="projectFilter"><i class="fa-solid fa-briefcase"></i> Project</label>
+                    <div class="select-wrapper">
+                        <select id="projectFilter">
+                            <option value="all">All Projects</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label for="employeeFilter"><i class="fa-solid fa-user"></i> Employee</label>
+                    <div class="select-wrapper">
+                        <select id="employeeFilter">
+                            <option value="all">All Employees</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <a href="/analytics" class="btn-manage" style="text-decoration: none;"><i
+                            class="fa-solid fa-chart-line"></i> Analytics</a>
+                </div>
+                <div class="filter-group">
+                    <button id="manageDataBtn" class="btn-manage"><i class="fa-solid fa-gear"></i> Manage Data</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="add-task-panel">
+                <h2><i class="fa-solid fa-plus"></i> New Task</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="titleInput">Task</label>
+                        <textarea id="titleInput" placeholder="e.g., Complete Project X" maxlength="2000" rows="4"
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectInput">Project</label>
+                        <div class="select-wrapper">
+                            <select id="projectInput" required>
+                                <option value="" disabled selected>Select Project</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employeeInput">Employee</label>
+                        <div class="select-wrapper">
+                            <select id="employeeInput" required>
+                                <option value="" disabled selected>Select Employee</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDateInput">Start Date</label>
+                            <input type="date" id="startDateInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endDateInput">End Date</label>
+                            <input type="date" id="endDateInput" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="completionInput">Initial Completion (<span id="completionValue">0</span>%)</label>
+                        <input type="range" id="completionInput" min="0" max="100" value="0">
+                    </div>
+                    <button type="submit" class="btn-primary">Add Task</button>
+                </form>
+            </aside>
+
+            <section class="tasks-list-container">
+                <div id="tasksList" class="tasks-grid">
+                    <!-- Tasks will be injected here -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Manage Data Modal -->
+    <div id="manageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Manage Data</h2>
+
+            <div class="manage-section">
+                <h3>Projects</h3>
+                <div class="add-item-form">
+                    <input type="text" id="newProjectInput" placeholder="New Project Name">
+                    <button onclick="addProject()" class="btn-small">Add</button>
+                </div>
+                <div class="table-container">
+                    <table id="projectsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Active</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="manage-section">
+                <h3>Employees</h3>
+                <div class="add-item-form">
+                    <input type="text" id="newEmployeeInput" placeholder="New Employee Name">
+                    <button onclick="addEmployee()" class="btn-small">Add</button>
+                </div>
+                <div class="table-container">
+                    <table id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Active</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
